@@ -1,0 +1,10 @@
+# requirements.txt
+#
+# MIC-ICM-NSPM Interdependent System (MINIS)
+# Test dependencies only - core has no external dependencies
+
+# Testing framework
+pytest>=7.0.0
+
+# Note: Core implementation uses Python 3.7+ standard library only.
+# No additional packages are required for running the models.

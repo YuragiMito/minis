@@ -1,0 +1,38 @@
+[project]
+name = "minis"
+version = "1.0.0"
+description = "MIC-ICM-NSPM Interdependent System - Structural models including Einstein and Bohr perspectives"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "CC BY 4.0"}
+authors = [
+    {name = "Yuragi Mito", email = "your.email@example.com"}
+]
+keywords = ["structural-models", "einstein-bohr", "complementarity"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: Free For Educational Use",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
