@@ -198,8 +198,8 @@ If you use MINIS in your research, please cite:
   title = {MINIS: MIC-ICM-NSPM Interdependent System},
   year = {2026},
   publisher = {Zenodo},
-  version = {1.0},
-  doi = {10.5281/zenodo.XXXXXXX},
+  version = {2.0},
+  doi = {10.5281/zenodo.18367614},
   url = {https://github.com/yourusername/minis}
 }
 
