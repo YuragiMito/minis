@@ -1,7 +1,7 @@
 # MINIS: MIC-ICM-NSPM Interdependent System
 
 **Version:** 1.0 (MIC v5 compatible)  
-**Author:** Yuragi Mito (三統揺)  
+**Author:** Yuragi Mito  
 **Affiliation:** Rokkotsu Bar  
 **License:** CC BY 4.0
 
