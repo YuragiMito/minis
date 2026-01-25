@@ -1,238 +1,243 @@
-MIC–ICM–NSPM Interdependent System (MINIS)
+# MINIS: MIC-ICM-NSPM Interdependent System
 
-Closed abstract structural models:
-- Mirror-Inversion Cycle (MIC)
-- Inversion-Closure Model (ICM)
-- Non-Selective Phase Model (NSPM)
-
-Author: Yuragi Mito  
-Affiliation: Rokkotsu Bar  
-License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+**Version:** 1.0 (MIC v5 compatible)  
+**Author:** Yuragi Mito (三統揺)  
+**Affiliation:** Rokkotsu Bar  
+**License:** CC BY 4.0
 
 ---
 
-## What this is
+## Overview
 
-A set of minimal, self-contained structural models that render certain
-foundational questions structurally inexpressible through closure mechanisms.
+MINIS is a theoretical framework consisting of three interdependent formal models:
 
-**No symbolic, semantic, physical, metaphysical, or interpretive meaning
-is assumed or provided.**
+- **MIC (Mirror-Inversion Cycle)**: Hamiltonian cycles in XOR difference space (Z₂)^n
+- **ICM (Inversion-Closure Model)**: Depth-limited inversion structures
+- **NSPM (Non-Stochastic Probability Model)**: Deterministic probability emergence
 
-The models concern structural behavior only.
-They make no claims about the physical world, time, causality, ontology,
-value, or applications.
+These models independently specify structural behavior in binary state spaces, with observed interdependence.
 
 ---
 
-## Core Structure
+## MIC Version 5
 
-MINIS demonstrates a closed system through the interdependence of two layers:
+**Latest Release:** January 2026
 
-### Selection Layer (MIC + ICM)
-- **Differences exist**
-- **Subject exists**
-- **Forward motion** (MIC: one-way progression)
-- **But does not expand infinitely**
-- Closes through:
-  - MIC: circular return (64 steps → origin)
-  - ICM: inversion closure (depth=2 → origin)
+MIC v5 introduces fundamental units theory with three generators (k=1,2,3):
 
-### Non-Selection Layer (NSPM)
-- **No differences**
-- **Infinite possibility** (any coordinate possible)
-- Acts as **opposing force** to selection
-- Prevents unbounded expansion
+### Key Features
 
-### Interdependence
-- Without NSPM: selection would expand infinitely
-- Without MIC/ICM: nothing would be determined
-- Together: they form a **closed system**
+- **Fundamental units:** k ∈ {1, 2, 3}
+- **Scale invariance:** Verified across 2-15 bits
+- **XOR difference space:** (Z₂)^n algebraic structure
+- **Convergence:** k=3 patterns stabilize at ~85.7% smoothness
 
-This structure can be summarized as:
-- **循環して閉じる** (circular closure)
-- **その裏には非選択層がある** (non-selection layer beneath)
+### Data Availability
+
+**Complete ORDER sequences (2-9 bits):**
+- Available in `data/` directory
+- All states enumerated
+- Computationally verified
+
+**Statistical verification (12-15 bits):**
+- ΔH distribution confirmed
+- Convergence demonstrated
+- See `docs/MIC_v5.pdf` for details
 
 ---
 
-## Note
+## Repository Structure
 
-This structure operates without intention.
-
----
-
-## Core documents (PDFs)
-
-All models are described in the `docs/` folder.
-
-- **Mirror-Inversion Cycle (MIC)**  
-  `docs/MIC.pdf`
-
-- **Inversion-Closure Model (ICM)**  
-  `docs/ICM.pdf`
-
-- **Non-Selective Phase Model (NSPM)**  
-  `docs/NSPM.pdf`
-
-- **Structural Notes on Rejection and Misalignment**  
-  `docs/Structural_Notes.pdf`
-
----
-
-## Code
-
-Reference implementations in Python are provided in the following directories:
-
-- **`core/`** — Minimal model implementations
-- **`demos/`** — Structural demonstrations
-- **`examples/`** — Usage examples
-- **`tests/`** — Invariant and consistency checks
-
----
-
-## Quick start
-
-### Core structure demonstration
-```bash
-python examples/core_structure_demo.py
+```
+minis/
+├── README.md                    # This file
+├── LICENSE                      # CC BY 4.0
+│
+├── docs/                        # Papers (PDF)
+│   ├── MIC_v5.pdf              # Latest (Jan 2026)
+│   ├── ICM.pdf
+│   ├── NSPM.pdf
+│   └── Structural_Notes.pdf
+│
+├── data/                        # Complete ORDER data
+│   ├── mic_2bit_v5.txt         # 4 states
+│   ├── mic_3bit_v5.txt         # 8 states
+│   ├── mic_4bit_v5.txt         # 16 states
+│   ├── mic_5bit_23_v5.txt      # 32 states (2-3 pattern)
+│   ├── mic_6bit_v5.txt         # 64 states
+│   ├── mic_7bit_v5.txt         # 128 states (2-2-3 pattern)
+│   ├── mic_8bit_v5.txt         # 256 states
+│   └── mic_9bit_v5.txt         # 512 states
+│
+├── core/                        # Core implementations
+│   ├── mic_model.py            # MIC v5 implementation
+│   ├── icm_model.py            # ICM implementation
+│   ├── nspm_model.py           # NSPM implementation
+│   └── coupled_minimal.py      # Coupled system
+│
+├── examples/                    # Usage examples
+│   ├── verify_mic_v5.py        # Verify v5 data
+│   ├── generate_mic_v5.py      # Generate patterns
+│   ├── core_structure_demo.py  # Core concepts
+│   └── ...
+│
+└── tests/                       # Test suite
+    ├── test_mic_v5.py
+    ├── test_icm.py
+    └── test_nspm.py
 ```
 
-Shows the essential structure of MINIS:
-- Selection layer (MIC/ICM) closes through circularity
-- Non-selection layer (NSPM) provides opposing force
-- Together they form a closed system
+---
 
-### Closure visualization
+## Quick Start
+
+### Verify MIC v5 Data
+
 ```bash
-python examples/closure_visualization.py
+python examples/verify_mic_v5.py
 ```
 
-Demonstrates ICM closure behavior:
-- depth=0: identity (no change)
-- depth=1: inversion (half-cycle)
-- depth=2: returns to origin (closure)
-- depth≥2: periodic repetition (no new states)
+### Generate New Patterns
 
-### MIC circularity
-```bash
-python examples/mic_circularity.py
+```python
+from core.mic_model import MICv5
+
+# Generate 6-bit pattern
+mic = MICv5(n_bits=6)
+pattern = mic.generate()
+print(f"Generated {len(pattern)} states")
 ```
 
-Shows that MIC forms a closed cycle:
-- Forward progression step by step
-- After 64 steps, returns to starting state
-- Does not expand infinitely
+### Load Complete ORDER
 
-### Interdependence demonstration
-```bash
-python examples/interdependence.py
+```python
+# Load from data files
+with open('data/mic_6bit_v5.txt', 'r') as f:
+    order = [line.strip() for line in f]
+
+# Verify
+from examples.verify_mic_v5 import verify_pattern
+verify_pattern(order)
 ```
-
-Explains the interdependence of selection and non-selection layers:
-- How MIC/ICM provide structure and motion
-- How NSPM prevents unbounded expansion
-- Why both are necessary for closure
-
-### Einstein and Bohr perspectives
-```bash
-python examples/einstein_vs_bohr.py
-```
-
-This implementation includes both perspectives:
-- Einstein's perspective: states have observer-independent reality
-- Bohr's perspective: descriptions are context-dependent
-- Both perspectives are present in the structure
-
-### Model comparison
-```bash
-python examples/mic_icm_nspm_comparison.py
-```
-
-Compare MIC (time-like), ICM (space-like), and NSPM (boundary) on the same state.
-
-### Time and Inversion
-```bash
-python examples/time_vs_inversion.py
-```
-
-Contrast deterministic evolution (MIC) with reversible inversion (ICM).
-
-### Full demonstration with extensions
-```bash
-python examples/full_coupled.py
-```
-
-Complete demonstration including:
-- Core structure verification
-- Bohr-style observer (structural analogy)
-- Einstein-style clock (structural analogy)
-- Coupled execution
-
-**No installation or package setup is required.**
 
 ---
 
-## Extensions
+## Installation
 
-See `docs/EXTENSIONS.md` for permitted ways to extend or experiment with these models.
+```bash
+git clone https://github.com/yourusername/minis.git
+cd minis
+pip install -r requirements.txt  # pytest only
+```
 
-**Any extension must preserve the core constraints:**
-
-- No physical interpretation  
-- No hierarchy among models  
-- No overriding of model roles
-
----
-
-## Maintenance and interaction policy
-
-This repository is **passively maintained**.
-
-- Updates may occur occasionally at the author's discretion.
-- Issues, pull requests, comments, and questions are welcome,
-  but responses are not guaranteed.
-- The models are self-contained and do not require discussion,
-  validation, or consensus to exist.
-- Forking, adaptation, and external discussion are unrestricted.
-- No endorsement or involvement is implied.
-
-Thank you for your understanding.
+No installation required for basic use.
 
 ---
 
-## Note on the 64-state ORDER
+## Documentation
 
-The 64-state structure was inspired by examining the I Ching (易経) hexagram arrangement.
-However, this model uses only the structural pattern, not the symbolic or interpretive meaning.
-The I Ching itself retains its own meaning and value; MINIS simply borrows the numerical structure.
+### Papers
+
+- **MIC v5:** `docs/MIC_v5.pdf` - Complete theory with 2-15 bit verification
+- **ICM:** `docs/ICM.pdf` - Inversion-closure framework
+- **NSPM:** `docs/NSPM.pdf` - Deterministic probability model
+- **Notes:** `docs/Structural_Notes.pdf` - Additional technical details
+
+### Key Concepts
+
+**MIC v5 Theory:**
+- XOR difference space (Z₂)^n
+- Fundamental units: k ∈ {1,2,3}
+- Scale invariance
+- Hamming distance patterns
+
+**Data Format:**
+- Plain text files
+- One state per line
+- Binary strings (e.g., "111111")
+- Circular ordering (last → first)
 
 ---
 
-## Note on paper versions
+## Testing
 
-The concrete ORDER example includes adjacent Hamming distances of 1, 2, 3, and 4.
-Earlier paper versions (v1-v2) stated 1, 2, and 4 only.
-A clarification update (v3) will correct this.
+```bash
+pytest tests/
+```
+
+All patterns verified with:
+- ✓ Complete state coverage
+- ✓ Hamming distance constraints
+- ✓ Cycle closure
+- ✓ Statistical properties
+
+---
+
+## Version History
+
+### MIC Versions
+
+- **v5 (Jan 2026):** Fundamental units theory, 2-15 bit verification
+- **v4 (2025):** Complete mathematical proof for 6-bit
+- **v3 (2025):** Corrected distance set {1,2,3,4}
+- **v1-v2 (2025):** Initial 6-bit patterns
+
+### MINIS Versions
+
+- **v1.0 (2026):** MIC v5 integration, complete data
+
+---
+
+## Citation
+
+If you use MINIS in your research, please cite:
+
+```bibtex
+@software{mito2026minis,
+  author = {Mito, Yuragi},
+  title = {MINIS: MIC-ICM-NSPM Interdependent System},
+  year = {2026},
+  publisher = {Zenodo},
+  version = {1.0},
+  doi = {10.5281/zenodo.XXXXXXX},
+  url = {https://github.com/yourusername/minis}
+}
+
+@article{mito2026mic,
+  author = {Mito, Yuragi},
+  title = {Mirror-Inversion Cycle (MIC) v5: Scale-Invariant Hamiltonian Patterns in XOR Difference Space},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.YYYYYYY}
+}
+```
 
 ---
 
 ## License
 
-This work is licensed under the **Creative Commons Attribution 4.0
-International License (CC BY 4.0)**.
+Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 You are free to:
-- **Share** — copy and redistribute the material in any medium or format
-- **Adapt** — remix, transform, and build upon the material for any purpose,
-  including commercial use
+- Share: copy and redistribute
+- Adapt: remix, transform, and build upon
 
-**Attribution is required:**
-- You must give appropriate credit
-- Provide a link to the license
-- Indicate if changes were made
-- This must not suggest endorsement by the original author
+Under the terms:
+- Attribution: give appropriate credit
 
-No additional restrictions apply.
+See LICENSE file for details.
 
-Full license text:  
-https://creativecommons.org/licenses/by/4.0/
+---
+
+## Contact
+
+- **Author:** Yuragi Mito (三統揺)
+- **Affiliation:** Rokkotsu Bar
+- **GitHub:** [Repository URL]
+
+---
+
+## Acknowledgments
+
+Development supported by extensive dialogue with AI systems (ChatGPT, Claude, Gemini) serving as a networked exploratory framework for structural pattern analysis.
+
